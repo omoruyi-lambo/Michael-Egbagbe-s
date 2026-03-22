@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Michael Egbagbe's Car Rental — Benin City</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   TOKENS
+══════════════════════════════════════ */
+:root{
+  --gold:#D4A017;--gold2:#F5C842;--glow:rgba(212,160,23,.15);
+  --bg:#050709;--s1:#0A0D13;--s2:#0F1319;--s3:#161B24;--s4:#1D2330;
+  --txt:#E8EDF5;--muted:#6B7890;--line:rgba(255,255,255,.07);
+  --r:10px;
+  --nav:68px;
+  /* fluid spacing */
+  --px:clamp(18px,5vw,60px);
+  --sec-py:clamp(60px,8vw,100px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ══════════════════════════════════════
+   TYPOGRAPHY SCALE (fluid)
+══════════════════════════════════════ */
+.t-display{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.4rem,6vw,5.2rem);line-height:.97;letter-spacing:-.02em}
+.t-h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.5vw,2.7rem);line-height:1.1;letter-spacing:-.01em}
+.t-h3{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:-.01em}
+.t-body{font-size:clamp(.82rem,1.5vw,.95rem);line-height:1.85;color:var(--muted)}
+.t-small{font-size:clamp(.7rem,1.2vw,.78rem)}
+.t-xs{font-size:clamp(.6rem,1vw,.66rem)}
+em{font-style:italic;color:var(--gold)}
+
+/* ══════════════════════════════════════
+   LAYOUT HELPERS
+══════════════════════════════════════ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--px)}
+.sec{padding:var(--sec-py) var(--px)}
+.sec-inner{max-width:1180px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:clamp(.6rem,1.1vw,.68rem);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--gold);flex-shrink:0}
+
+/* ══════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════ */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--s1)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ══════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:clamp(11px,1.5vw,14px) clamp(18px,2.5vw,28px);border-radius:8px;font-size:clamp(.72rem,1.3vw,.82rem);font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:all .28s;border:none;white-space:nowrap}
+.btn-g{background:var(--gold);color:#000}
+.btn-g:hover{background:var(--gold2);box-shadow:0 6px 24px rgba(212,160,23,.3);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn-o:hover{border-color:rgba(212,160,23,.4);color:var(--gold);background:rgba(212,160,23,.05)}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:var(--nav);display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--px);
+  background:rgba(5,7,9,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--line);transition:background .4s
+}
+.n-logo{display:flex;align-items:center;gap:10px}
+.n-mark{width:36px;height:36px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:#000;box-shadow:0 0 16px rgba(212,160,23,.3);flex-shrink:0}
+.n-text{line-height:1.2}
+.n-text strong{font-family:'Syne',sans-serif;font-size:clamp(.82rem,1.4vw,.95rem);font-weight:700;display:block}
+.n-text span{font-size:clamp(.5rem,.8vw,.55rem);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.n-links{display:flex;gap:clamp(16px,2vw,28px);list-style:none}
+.n-links a{font-size:.75rem;letter-spacing:.04em;font-weight:500;color:var(--muted);transition:color .25s}
+.n-links a:hover{color:var(--txt)}
+.n-right{display:flex;align-items:center;gap:10px}
+.n-tel{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);white-space:nowrap}
+.n-tel i{color:var(--gold);font-size:.64rem}
+/* hamburger */
+.ham{display:none;width:36px;height:36px;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;background:var(--s2);border:1px solid var(--line);border-radius:7px;flex-shrink:0}
+.ham span{display:block;width:16px;height:1.5px;background:var(--gold);border-radius:1px;transition:all .3s}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+/* mobile drawer */
+.mob{
+  display:none;position:fixed;top:var(--nav);left:0;right:0;z-index:998;
+  background:rgba(5,7,9,.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+  flex-direction:column;padding:8px 0 16px;
+  max-height:calc(100vh - var(--nav));overflow-y:auto
+}
+.mob.open{display:flex}
+.mob a{padding:13px var(--px);color:var(--muted);font-size:.84rem;font-weight:500;letter-spacing:.04em;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);transition:color .2s}
+.mob a:last-child{border-bottom:none}
+.mob a:hover{color:var(--gold)}
+.mob a i{color:var(--gold);width:14px;font-size:.68rem;flex-shrink:0}
+.mob .mob-book{margin:16px var(--px) 0;background:var(--gold);color:#000;padding:12px;border-radius:8px;justify-content:center;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border:none;display:flex;align-items:center;gap:8px}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero{
+  min-height:100svh;display:flex;align-items:center;
+  padding:calc(var(--nav) + 40px) var(--px) 60px;
+  position:relative;overflow:hidden
+}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 60% 40%,rgba(212,160,23,.055) 0%,transparent 55%),linear-gradient(160deg,#050709 0%,#07090F 60%,#050709 100%)}
+.hero-photo{position:absolute;right:0;top:0;width:50%;height:100%;background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80') center/cover no-repeat;mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.1) 18%,black 48%);-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.1) 18%,black 48%);opacity:.26}
+.hero-noise{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.hero-content{position:relative;z-index:2;width:100%;max-width:640px}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.18);padding:6px 15px;border-radius:100px;margin-bottom:clamp(20px,3vw,32px);font-size:clamp(.6rem,1.1vw,.68rem);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.hero-pill i{font-size:.55rem}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px)}
+/* KPI strip */
+.kpi-strip{display:flex;margin-top:clamp(36px,5vw,56px);width:100%;max-width:440px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kpi{flex:1;padding:clamp(12px,1.8vw,18px) clamp(10px,1.5vw,20px);text-align:center;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:none}
+.kpi-n{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2rem);color:var(--gold);line-height:1}
+.kpi-l{font-size:clamp(.52rem,.9vw,.62rem);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+/* ══════════════════════════════════════
+   TICKER
+══════════════════════════════════════ */
+.ticker{background:var(--gold);overflow:hidden;padding:10px 0;white-space:nowrap;display:flex}
+.ticker-track{display:inline-flex;gap:44px;align-items:center;animation:tick 26s linear infinite}
+.tick-item{display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:clamp(.7rem,1.2vw,.8rem);font-weight:700;letter-spacing:.12em;color:#000;text-transform:uppercase;flex-shrink:0}
+.tick-item i{font-size:.5rem;opacity:.5}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════════
+   ABOUT
+══════════════════════════════════════ */
+.about{background:var(--s1)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.img-stack{position:relative;height:clamp(280px,40vw,460px)}
+.img-main{position:absolute;left:0;top:0;width:75%;height:85%;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.img-main img,.img-sm img{width:100%;height:100%;object-fit:cover}
+.img-sm{position:absolute;right:0;bottom:0;width:45%;height:50%;border-radius:10px;overflow:hidden;border:2px solid var(--s1);box-shadow:0 0 0 1px var(--line)}
+.img-chip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(10,13,19,.92);backdrop-filter:blur(12px);border:1px solid rgba(212,160,23,.22);border-radius:10px;padding:10px 18px;display:flex;align-items:center;gap:10px;white-space:nowrap;z-index:2}
+.img-chip i{color:var(--gold);font-size:1rem}
+.chip-n{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--gold);line-height:1}
+.chip-l{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.owner-card{margin-top:clamp(16px,2.5vw,28px);padding:clamp(16px,2vw,22px);background:var(--s2);border:1px solid var(--line);border-radius:12px;border-left:2px solid var(--gold)}
+.owner-card p{font-size:clamp(.8rem,1.4vw,.88rem);line-height:1.85;color:var(--muted);font-style:italic}
+.owner-card cite{display:block;margin-top:10px;font-style:normal;font-size:clamp(.62rem,1vw,.7rem);color:var(--gold);letter-spacing:.07em}
+.badge-row{display:flex;gap:8px;margin-top:clamp(14px,2vw,22px);flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--line);padding:6px 12px;border-radius:100px;font-size:clamp(.66rem,1.1vw,.75rem);color:var(--muted)}
+.badge i{color:var(--gold);font-size:.62rem}
+
+/* ══════════════════════════════════════
+   FLEET
+══════════════════════════════════════ */
+.fleet{background:var(--bg)}
+.fleet-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(28px,4vw,44px);flex-wrap:wrap;gap:20px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.fbtn{padding:7px 15px;border-radius:100px;font-size:clamp(.62rem,1.1vw,.72rem);font-weight:500;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);transition:all .22s;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px}
+.fbtn.on,.fbtn:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+/* responsive grid: 4 → 3 → 2 → 1 */
+.cars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.5vw,18px)}
+.car-card{background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
+.car-card:hover{border-color:rgba(212,160,23,.28);transform:translateY(-4px);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.car-card.hidden{display:none}
+.car-photo{position:relative;height:clamp(140px,14vw,175px);overflow:hidden;background:var(--s3);flex-shrink:0}
+.car-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.car-card:hover .car-photo img{transform:scale(1.06)}
+.car-badge{position:absolute;top:9px;left:9px;background:rgba(5,7,9,.82);backdrop-filter:blur(8px);border:1px solid var(--line);padding:3px 9px;border-radius:100px;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.car-live{position:absolute;top:9px;right:9px;display:flex;align-items:center;gap:4px;background:rgba(5,7,9,.82);backdrop-filter:blur(8px);border:1px solid var(--line);padding:3px 8px;border-radius:100px;font-size:.54rem;color:#4ade80}
+.dot{width:5px;height:5px;border-radius:50%;background:#4ade80;animation:blink 2s infinite;flex-shrink:0}
+.car-body{padding:clamp(10px,1.2vw,14px);display:flex;flex-direction:column;flex:1}
+.car-name{font-family:'Syne',sans-serif;font-size:clamp(.82rem,1.3vw,.95rem);font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.car-sub{font-size:clamp(.58rem,.9vw,.66rem);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:clamp(8px,1vw,12px)}
+.car-specs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:7px;overflow:hidden;margin-bottom:clamp(8px,1vw,12px)}
+.sp{padding:clamp(5px,.7vw,7px) 0;text-align:center;border-right:1px solid var(--line)}
+.sp:last-child{border-right:none}
+.sp i{color:var(--gold);font-size:.58rem;margin-bottom:2px;display:block}
+.sp-v{font-size:clamp(.56rem,.9vw,.62rem);font-weight:600;display:block}
+.sp-l{font-size:clamp(.48rem,.75vw,.54rem);color:var(--muted);display:block;text-transform:uppercase}
+.car-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.cp-l{font-size:.52rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;line-height:1.3}
+.cp-v{font-family:'Syne',sans-serif;font-size:clamp(.9rem,1.4vw,1.1rem);font-weight:800;color:var(--gold);line-height:1}
+.cp-u{font-size:.52rem;color:var(--muted)}
+.c-book{background:var(--gold);color:#000;padding:clamp(6px,.8vw,8px) clamp(10px,1.2vw,13px);border-radius:6px;font-size:clamp(.58rem,.9vw,.64rem);font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:none;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:4px;white-space:nowrap;transition:all .22s;flex-shrink:0}
+.c-book:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ══════════════════════════════════════
+   WHY US
+══════════════════════════════════════ */
+.why{background:var(--s1)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,72px);align-items:start}
+.why-items{margin-top:clamp(24px,3vw,38px);display:flex;flex-direction:column;gap:2px}
+.wi{display:flex;align-items:flex-start;gap:14px;padding:clamp(14px,1.8vw,20px);border-radius:10px;transition:background .2s}
+.wi:hover{background:var(--s2)}
+.wi-ic{width:clamp(36px,4vw,42px);height:clamp(36px,4vw,42px);background:var(--glow);border:1px solid rgba(212,160,23,.2);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s}
+.wi:hover .wi-ic{background:var(--gold);border-color:var(--gold)}
+.wi-ic i{color:var(--gold);font-size:.82rem;transition:color .25s}
+.wi:hover .wi-ic i{color:#000}
+.wi-h{font-family:'Syne',sans-serif;font-size:clamp(.8rem,1.3vw,.88rem);font-weight:700;margin-bottom:4px}
+.wi-p{font-size:clamp(.72rem,1.2vw,.78rem);color:var(--muted);line-height:1.72}
+.r-card{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3.5vw,40px);text-align:center;position:sticky;top:calc(var(--nav) + 16px)}
+.r-big{font-family:'Syne',sans-serif;font-size:clamp(4rem,8vw,6rem);font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.04em}
+.r-stars{font-size:clamp(1rem,1.8vw,1.2rem);color:var(--gold);letter-spacing:3px;margin:6px 0 10px}
+.r-lbl{font-size:clamp(.6rem,1vw,.66rem);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.r-div{width:36px;height:1px;background:rgba(212,160,23,.3);margin:clamp(14px,2vw,20px) auto}
+.r-p{font-size:clamp(.72rem,1.2vw,.8rem);color:var(--muted);line-height:1.82}
+.r-tags{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.r-tag{display:flex;align-items:center;gap:5px;background:var(--s3);border:1px solid var(--line);padding:5px 11px;border-radius:100px;font-size:clamp(.58rem,.9vw,.64rem);color:var(--muted)}
+.r-tag i{color:var(--gold);font-size:.58rem}
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+.testimonials{background:var(--bg)}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.5vw,16px);margin-top:clamp(28px,4vw,46px)}
+.t-card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.5vw,26px);display:flex;flex-direction:column;transition:all .28s}
+.t-card:hover{border-color:rgba(212,160,23,.22);transform:translateY(-3px);background:var(--s2)}
+.t-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.t-q{font-size:1.5rem;color:var(--gold);opacity:.22;line-height:1;font-family:'Syne',sans-serif}
+.t-stars{display:flex;gap:2px}
+.t-stars i{color:var(--gold);font-size:.62rem}
+.t-body{font-size:clamp(.76rem,1.3vw,.84rem);line-height:1.88;color:var(--muted);flex:1;margin-bottom:16px}
+.t-sep{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;gap:10px}
+.t-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#7A5C10);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:800;color:#000;flex-shrink:0}
+.t-name{font-size:clamp(.72rem,1.2vw,.78rem);font-weight:600}
+.t-src{font-size:clamp(.6rem,1vw,.64rem);color:var(--muted);margin-top:1px}
+
+/* ══════════════════════════════════════
+   CTA BANNER
+══════════════════════════════════════ */
+.cta-band{background:linear-gradient(135deg,rgba(212,160,23,.09),rgba(212,160,23,.03));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(52px,7vw,80px) var(--px);text-align:center}
+.cta-band .t-body{max-width:500px;margin:0 auto clamp(24px,3vw,36px)}
+.cta-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* ══════════════════════════════════════
+   CONTACT
+══════════════════════════════════════ */
+.contact{background:var(--s1)}
+.con-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,52px);align-items:start}
+.con-cards{display:flex;flex-direction:column;gap:10px;margin-top:clamp(22px,3vw,34px)}
+.cc{display:flex;align-items:flex-start;gap:12px;padding:clamp(14px,1.8vw,18px);background:var(--s2);border:1px solid var(--line);border-radius:10px;transition:border-color .25s}
+.cc:hover{border-color:rgba(212,160,23,.22)}
+.cc-ic{width:36px;height:36px;background:var(--glow);border:1px solid rgba(212,160,23,.2);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cc-ic i{color:var(--gold);font-size:.78rem}
+.cc-l{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.cc-v{font-size:clamp(.78rem,1.3vw,.86rem);color:var(--txt)}
+.cc-v a{color:inherit}
+.cc-v a:hover{color:var(--gold)}
+.book-box{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3vw,36px);position:sticky;top:calc(var(--nav) + 16px)}
+.book-box h3{font-family:'Syne',sans-serif;font-size:clamp(1.2rem,2.5vw,1.55rem);font-weight:800;margin-bottom:7px;letter-spacing:-.01em}
+.book-box>p{font-size:clamp(.76rem,1.3vw,.83rem);color:var(--muted);line-height:1.82;margin-bottom:18px}
+.ph-row{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+.ph-ic{width:40px;height:40px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ph-ic i{color:#000;font-size:.88rem}
+.ph-n{font-family:'Syne',sans-serif;font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.02em}
+.ph-s{font-size:.6rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.live-row{display:inline-flex;align-items:center;gap:6px;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#4ade80;margin-bottom:18px;margin-top:4px}
+.live-d{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:blink 2s infinite}
+.btn-stack{display:flex;flex-direction:column;gap:8px}
+.btn-stack .btn{width:100%;justify-content:center}
+
+/* ══════════════════════════════════════
+   MAP
+══════════════════════════════════════ */
+.map-sec{background:var(--bg);padding:0 var(--px) clamp(52px,7vw,80px)}
+.map-inner{max-width:1180px;margin:0 auto}
+.map-hdr{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:clamp(18px,2.5vw,26px);flex-wrap:wrap;gap:12px}
+.map-frame-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 48px rgba(0,0,0,.55)}
+.map-frame-wrap iframe{display:block;width:100%;height:clamp(260px,35vw,460px);border:none;filter:invert(92%) hue-rotate(180deg) saturate(.55) brightness(.87)}
+.map-bar{display:flex;align-items:center;justify-content:space-between;background:var(--s1);border-top:1px solid var(--line);padding:clamp(12px,1.5vw,16px) clamp(14px,2vw,22px);flex-wrap:wrap;gap:10px}
+.map-info{display:flex;align-items:center;gap:7px;font-size:clamp(.68rem,1.1vw,.76rem);color:var(--muted)}
+.map-info i{color:var(--gold);font-size:.66rem;flex-shrink:0}
+.map-info strong{color:var(--txt)}
+.map-dir{display:flex;align-items:center;gap:6px;background:var(--gold);color:#000;padding:8px 16px;border-radius:6px;font-size:clamp(.64rem,1vw,.72rem);font-weight:700;letter-spacing:.07em;text-transform:uppercase;transition:all .22s;white-space:nowrap}
+.map-dir:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{background:var(--s1);border-top:1px solid var(--line);padding:clamp(36px,5vw,52px) var(--px) clamp(24px,3vw,32px)}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:clamp(24px,4vw,48px);max-width:1180px;margin:0 auto clamp(28px,4vw,36px)}
+.ft-brand p{font-size:clamp(.7rem,1.2vw,.76rem);color:var(--muted);line-height:1.85;margin-top:11px;max-width:240px}
+.ft-logo{display:flex;align-items:center;gap:9px}
+.ft-mark{width:30px;height:30px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:.78rem;color:#000;flex-shrink:0}
+.ft-name{font-family:'Syne',sans-serif;font-size:clamp(.82rem,1.3vw,.95rem);font-weight:700;color:var(--txt);line-height:1.2}
+.ft-sub{font-size:.52rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.soc{display:flex;gap:7px;margin-top:14px}
+.soc a{width:28px;height:28px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.72rem;transition:all .22s}
+.soc a:hover{background:var(--gold);border-color:var(--gold);color:#000}
+.ft-col h4{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:clamp(10px,1.5vw,16px)}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:clamp(6px,1vw,8px)}
+.ft-col ul li a{font-size:clamp(.68rem,1.1vw,.76rem);color:var(--muted);display:flex;align-items:center;gap:6px;transition:color .2s}
+.ft-col ul li a:hover{color:var(--gold)}
+.ft-col ul li a i{font-size:.58rem;color:var(--gold);width:10px;flex-shrink:0}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:clamp(18px,2.5vw,24px);border-top:1px solid var(--line);max-width:1180px;margin:0 auto;flex-wrap:wrap;gap:10px}
+.ft-copy{font-size:clamp(.62rem,1vw,.7rem);color:var(--muted)}
+.ft-credit{font-size:clamp(.6rem,.95vw,.66rem);color:rgba(107,120,144,.4)}
+.ft-credit a{color:var(--gold);opacity:.65}
+.ft-credit a:hover{opacity:1}
+
+/* ══════════════════════════════════════
+   MODAL
+══════════════════════════════════════ */
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;visibility:hidden;transition:all .3s}
+.overlay.open{opacity:1;visibility:visible}
+/* sheet on mobile, centered on desktop */
+.modal{
+  background:var(--s2);border:1px solid var(--line);
+  width:100%;max-width:520px;max-height:92svh;overflow-y:auto;
+  position:relative;
+  border-radius:18px 18px 0 0;
+  transform:translateY(40px);transition:transform .35s cubic-bezier(.32,0,.15,1)
+}
+.overlay.open .modal{transform:translateY(0)}
+.modal-drag{width:36px;height:4px;background:rgba(255,255,255,.12);border-radius:2px;margin:12px auto 0}
+.m-close{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--s3);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:.72rem;transition:all .22s;z-index:10}
+.m-close:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+.m-head{background:linear-gradient(135deg,rgba(212,160,23,.1),transparent);border-bottom:1px solid var(--line);padding:clamp(16px,2.5vw,22px) clamp(16px,2.5vw,26px)}
+.m-car-row{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.m-thumb{width:58px;height:44px;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:var(--s3);flex-shrink:0}
+.m-thumb img{width:100%;height:100%;object-fit:cover}
+.m-car-name{font-family:'Syne',sans-serif;font-size:clamp(1rem,2vw,1.2rem);font-weight:800;letter-spacing:-.01em}
+.m-car-cat{font-size:.62rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.m-price-row{display:flex;align-items:baseline;gap:6px}
+.m-price{font-family:'Syne',sans-serif;font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800;color:var(--gold);line-height:1}
+.m-price-l{font-size:.6rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.m-body{padding:clamp(16px,2.5vw,22px) clamp(16px,2.5vw,26px)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.f-row.full{grid-template-columns:1fr}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.fg input,.fg select,.fg textarea{background:var(--s3);border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--txt);font-family:'Inter',sans-serif;font-size:clamp(.78rem,1.3vw,.84rem);outline:none;transition:border-color .22s;width:100%;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(212,160,23,.4)}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23D4A017' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+.fg select option{background:var(--s2)}
+.fg textarea{resize:vertical;min-height:62px}
+.price-box{background:var(--s3);border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pb-l{font-size:.62rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.pb-v{font-family:'Syne',sans-serif;font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800;color:var(--gold);line-height:1}
+.pb-n{font-size:.58rem;color:var(--muted);margin-top:1px}
+.m-acts{display:flex;gap:8px}
+.m-acts .btn{flex:1}
+/* success */
+.m-success{display:none;padding:clamp(26px,4vw,36px) clamp(16px,2.5vw,26px);text-align:center}
+.m-success.show{display:block}
+.s-ico{width:58px;height:58px;background:rgba(74,222,128,.12);border:1.5px solid #4ade80;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.3rem;color:#4ade80}
+.s-ttl{font-family:'Syne',sans-serif;font-size:clamp(1.2rem,2.5vw,1.5rem);font-weight:800;margin-bottom:7px;letter-spacing:-.01em}
+.s-sub{font-size:clamp(.74rem,1.3vw,.82rem);color:var(--muted);line-height:1.8;margin-bottom:14px}
+.s-ref{display:inline-block;background:var(--s3);border:1px solid var(--line);padding:7px 16px;border-radius:7px;font-family:'Syne',sans-serif;font-size:clamp(.9rem,1.5vw,1.1rem);font-weight:800;color:var(--gold);letter-spacing:.1em;margin-bottom:14px}
+.s-det{font-size:clamp(.72rem,1.2vw,.78rem);color:var(--muted);line-height:1.75;margin-bottom:20px}
+.s-det strong{color:var(--txt)}
+.s-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.s-btns .btn{flex:1;min-width:140px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.5)}}
+
+/* ══════════════════════════════════════
+   DESKTOP: modal centred
+══════════════════════════════════════ */
+@media(min-width:640px){
+  .overlay{align-items:center;padding:16px}
+  .modal{border-radius:18px;transform:scale(.96) translateY(10px)}
+  .overlay.open .modal{transform:scale(1) translateY(0)}
+  .modal-drag{display:none}
+}
+
+/* ══════════════════════════════════════
+   BREAKPOINT: 1200px — 3 columns
+══════════════════════════════════════ */
+@media(max-width:1200px){
+  .cars-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ══════════════════════════════════════
+   BREAKPOINT: 1024px
+══════════════════════════════════════ */
+@media(max-width:1024px){
+  .cars-grid{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .n-links,.n-tel{display:none}
+  .n-book-desk{display:none}
+  .ham{display:flex}
+}
+
+/* ══════════════════════════════════════
+   BREAKPOINT: 768px
+══════════════════════════════════════ */
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .why-grid{grid-template-columns:1fr;gap:28px}
+  .con-grid{grid-template-columns:1fr;gap:28px}
+  .t-grid{grid-template-columns:1fr 1fr}
+  .r-card,.book-box{position:static}
+  .img-stack{height:240px}
+  .img-sm{width:42%;height:45%}
+  .map-bar{flex-direction:column;align-items:flex-start}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .f-row{grid-template-columns:1fr}
+}
+
+/* ══════════════════════════════════════
+   BREAKPOINT: 560px
+══════════════════════════════════════ */
+@media(max-width:560px){
+  .cars-grid{grid-template-columns:1fr 1fr}
+  .t-grid{grid-template-columns:1fr}
+  .hero-photo{display:none}
+  .kpi-strip{max-width:100%}
+  .kpi{padding:12px 8px}
+  .m-acts{flex-direction:column}
+  .cta-row{flex-direction:column;align-items:center}
+  .cta-row .btn{width:100%;max-width:320px}
+  .filter-row{gap:4px}
+  .fbtn{padding:6px 11px;font-size:.62rem}
+  .fleet-top{flex-direction:column;align-items:flex-start;gap:14px}
+}
+
+/* ══════════════════════════════════════
+   BREAKPOINT: 400px
+══════════════════════════════════════ */
+@media(max-width:400px){
+  .cars-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .ft-bottom{flex-direction:column;text-align:center}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn{width:100%;justify-content:center}
+  .badge-row .badge:nth-child(n+4){display:none}
+}
+
+/* ══════════════════════════════════════
+   SCROLL ANIMATION SYSTEM
+══════════════════════════════════════ */
+.anim{opacity:0;transition-property:opacity,transform,filter;transition-timing-function:cubic-bezier(.16,1,.3,1)}
+.fade-up   {transform:translateY(44px)}
+.fade-down {transform:translateY(-30px)}
+.fade-left {transform:translateX(-44px)}
+.fade-right{transform:translateX(44px)}
+.fade-scale{transform:scale(.9);filter:blur(6px)}
+.anim.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+.d4{transition-delay:.28s}.d5{transition-delay:.35s}.d6{transition-delay:.42s}
+.d7{transition-delay:.49s}.d8{transition-delay:.56s}.d9{transition-delay:.63s}
+.dur-fast{transition-duration:.5s}.dur-med{transition-duration:.75s}
+.dur-slow{transition-duration:1s}.dur-xslow{transition-duration:1.3s}
+
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.r-big,.chip-n,.kpi-n,.ph-n{
+  background:linear-gradient(90deg,var(--gold) 20%,var(--gold2) 48%,var(--gold) 70%);
+  background-size:200% auto;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 3.5s linear infinite
+}
+@keyframes floatPill{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero-pill{animation:floatPill 3.5s 1.2s ease-in-out infinite}
+
+@keyframes popIn{0%{transform:scale(.65);opacity:0}70%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+.kpi.in .kpi-n{animation:popIn .65s cubic-bezier(.16,1,.3,1) both}
+.kpi:nth-child(1).in .kpi-n{animation-delay:.05s}
+.kpi:nth-child(2).in .kpi-n{animation-delay:.15s}
+.kpi:nth-child(3).in .kpi-n{animation-delay:.25s}
+.kpi:nth-child(4).in .kpi-n{animation-delay:.35s}
+
+.eyebrow::before{transform-origin:left;transform:scaleX(0);transition:transform .5s .1s cubic-bezier(.16,1,.3,1)}
+.eyebrow.in::before{transform:scaleX(1)}
+
+.wi{position:relative;overflow:hidden}
+.wi::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--gold);border-radius:1px;transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.wi:hover::before{transform:scaleY(1)}
+
+.owner-card{position:relative;overflow:hidden}
+.owner-card::after{content:"\201C";position:absolute;right:-8px;bottom:-24px;font-family:"Syne",sans-serif;font-size:9rem;color:rgba(212,160,23,.055);line-height:1;pointer-events:none;font-weight:800}
+
+.t-card{position:relative;overflow:hidden}
+.t-card::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,160,23,.06),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none;border-radius:12px}
+.t-card:hover::after{opacity:1}
+
+.car-card.in:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 22px 52px rgba(0,0,0,.52),0 0 0 1px rgba(212,160,23,.22)}
+.map-frame-wrap{transition:box-shadow .4s}
+.map-frame-wrap:hover{box-shadow:0 14px 64px rgba(0,0,0,.65),0 0 0 1px rgba(212,160,23,.18)}
+.book-box{transition:box-shadow .35s,border-color .35s}
+.book-box:hover{box-shadow:0 0 44px rgba(212,160,23,.07);border-color:rgba(212,160,23,.22)}
+
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.dot{animation:blink 2s infinite,ring 2.5s 1s infinite}
+.live-d{animation:blink 2s infinite,ring 2.5s 1.3s infinite}
+
+.n-links a::after{transform-origin:left;transition:width .3s cubic-bezier(.16,1,.3,1)}
+
+@keyframes navSlide{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+nav{animation:navSlide .6s cubic-bezier(.16,1,.3,1) both}
+
+.fbtn{position:relative;overflow:hidden}
+.fbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent);opacity:0;transition:opacity .22s}
+.fbtn.on::after,.fbtn:hover::after{opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+  .anim,.anim.in,.hero-pill,.r-big,.chip-n,.kpi-n,.ph-n,
+  nav{animation:none!important;transition:none!important;
+  opacity:1!important;transform:none!important;filter:none!important;
+  -webkit-text-fill-color:var(--gold)!important;background:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#home" class="n-logo">
+    <div class="n-mark">ME</div>
+    <div class="n-text">
+      <strong>Michael Egbagbe's</strong>
+      <span>Car Rental · Benin City</span>
+    </div>
+  </a>
+  <ul class="n-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="n-right">
+    <div class="n-tel n-book-desk"><i class="fa-solid fa-phone"></i> 0913 881 9540</div>
+    <button class="btn btn-g n-book-desk" onclick="openGeneric()"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+    <div class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mob" id="mob">
+  <a href="#about"    onclick="closeMob()"><i class="fa-solid fa-circle-info"></i>About</a>
+  <a href="#fleet"    onclick="closeMob()"><i class="fa-solid fa-car"></i>Fleet</a>
+  <a href="#why"      onclick="closeMob()"><i class="fa-solid fa-star"></i>Why Us</a>
+  <a href="#reviews"  onclick="closeMob()"><i class="fa-solid fa-comments"></i>Reviews</a>
+  <a href="#location" onclick="closeMob()"><i class="fa-solid fa-map-location-dot"></i>Location</a>
+  <a href="#contact"  onclick="closeMob()"><i class="fa-solid fa-phone"></i>Contact · 0913 881 9540</a>
+  <button class="mob-book" onclick="closeMob();openGeneric()"><i class="fa-solid fa-calendar-check"></i> Book a Car Now</button>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-photo"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <div class="hero-pill anim fade-down dur-med"><i class="fa-solid fa-location-dot"></i> Oredo · Benin City · Edo State</div>
+    <h1 class="t-display anim fade-up dur-slow">
+      Your Trusted<br>
+      <span style="background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Car Rental</span><br>
+      in Benin City
+    </h1>
+    <p class="t-body anim fade-up dur-med d2" style="margin-top:clamp(14px,2vw,22px);max-width:460px">Reliable, clean vehicles. Professional, punctual drivers. We're open 24 hours every day — whenever you need to move, we're ready.</p>
+    <div class="hero-cta anim fade-up dur-med d3">
+      <button class="btn btn-g" onclick="openGeneric()"><i class="fa-solid fa-calendar-check"></i> Book a Car Now</button>
+      <a href="#fleet" class="btn btn-o"><i class="fa-solid fa-car-side"></i> Browse Fleet</a>
+    </div>
+    <div class="kpi-strip anim fade-up dur-med d4">
+      <div class="kpi"><div class="kpi-n">4.8<i class="fa-solid fa-star" style="font-size:.8em;margin-left:2px"></i></div><div class="kpi-l">Rating</div></div>
+      <div class="kpi"><div class="kpi-n">34+</div><div class="kpi-l">Reviews</div></div>
+      <div class="kpi"><div class="kpi-n">24/7</div><div class="kpi-l">Open</div></div>
+      <div class="kpi"><div class="kpi-n"><i class="fa-solid fa-infinity" style="font-size:.7em"></i></div><div class="kpi-l">Fleet</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Open 24/7</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Luxury Fleet</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Pro Drivers</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Event Hire</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Airport Transfers</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Clean Vehicles</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Benin City</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>4.8 ★ Google</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Open 24/7</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Luxury Fleet</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Pro Drivers</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Event Hire</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Airport Transfers</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Clean Vehicles</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>Benin City</span>
+    <span class="tick-item"><i class="fa-solid fa-circle-dot"></i>4.8 ★ Google</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="about sec" id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="img-stack anim fade-left dur-slow">
+        <div class="img-main"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80" alt="Car driving at night" loading="lazy"/></div>
+        <div class="img-sm"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Car interior detail" loading="lazy"/></div>
+        <div class="img-chip"><i class="fa-solid fa-medal"></i><div><div class="chip-n">4.8</div><div class="chip-l">Google Reviews</div></div></div>
+      </div>
+      <div>
+        <div class="eyebrow anim fade-up dur-fast">Who We Are</div>
+        <h2 class="t-h2 anim fade-up dur-med d1">Built on Trust,<br><em>Driven by Service</em></h2>
+        <p class="t-body anim fade-up dur-med d2" style="margin-top:12px">Located at 29 Boundary Road, Oredo — right in the heart of Benin City — Michael Egbagbe's Car Rental has been serving clients across Edo State with consistency, professionalism, and a genuine commitment to your comfort.</p>
+        <div class="owner-card anim fade-up dur-med d3">
+          <p>"Thank you to our esteemed clients for your consistent patronage. We are committed to providing newer, cleaner, and better vehicles with excellent customer service."</p>
+          <cite><i class="fa-solid fa-user-tie"></i> — Michael Egbagbe, Founder & Owner</cite>
+        </div>
+        <div class="badge-row anim fade-up dur-med d4">
+          <div class="badge"><i class="fa-solid fa-circle-check"></i>Open 24/7</div>
+          <div class="badge"><i class="fa-solid fa-circle-check"></i>Clean Fleet</div>
+          <div class="badge"><i class="fa-solid fa-circle-check"></i>Pro Drivers</div>
+          <div class="badge"><i class="fa-solid fa-circle-check"></i>On Time</div>
+          <div class="badge"><i class="fa-solid fa-circle-check"></i>Benin City</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FLEET ══ -->
+<section class="fleet sec" id="fleet">
+  <div class="sec-inner">
+    <div class="fleet-top">
+      <div>
+        <div class="eyebrow anim fade-up dur-fast">Our Fleet</div>
+        <h2 class="t-h2 anim fade-up dur-med d1">Find Your <em>Perfect Ride</em></h2>
+        <p class="t-body anim fade-up dur-med d2" style="margin-top:8px">Every car clean, maintained, and ready — for any trip, any occasion, anytime.</p>
+      </div>
+      <div class="filter-row anim fade-up dur-med d3">
+        <button class="fbtn on" onclick="filter('all',this)"><i class="fa-solid fa-border-all"></i> All</button>
+        <button class="fbtn" onclick="filter('sedan',this)"><i class="fa-solid fa-car"></i> Sedan</button>
+        <button class="fbtn" onclick="filter('suv',this)"><i class="fa-solid fa-mountain-sun"></i> SUV</button>
+        <button class="fbtn" onclick="filter('luxury',this)"><i class="fa-solid fa-gem"></i> Luxury</button>
+        <button class="fbtn" onclick="filter('van',this)"><i class="fa-solid fa-shuttle-van"></i> Van</button>
+      </div>
+    </div>
+    <div class="cars-grid anim fade-up dur-med d4" id="grid"></div>
+  </div>
+</section>
+
+<!-- ══ WHY ══ -->
+<section class="why sec" id="why">
+  <div class="sec-inner">
+    <div class="why-grid">
+      <div>
+        <div class="eyebrow anim fade-up dur-fast">Why Choose Us</div>
+        <h2 class="t-h2 anim fade-up dur-med d1">Excellence in <em>Every Mile</em></h2>
+        <p class="t-body anim fade-up dur-med d2" style="margin-top:10px">Our clients keep returning because we deliver on every single promise, every single time.</p>
+        <div class="why-items anim fade-left dur-slow d3">
+          <div class="wi"><div class="wi-ic"><i class="fa-solid fa-clock"></i></div><div><div class="wi-h">On-Time, Every Time</div><div class="wi-p">Punctuality is our standard. Drivers tracked and dispatched to ensure prompt arrivals at any hour.</div></div></div>
+          <div class="wi"><div class="wi-ic"><i class="fa-solid fa-id-card"></i></div><div><div class="wi-h">Professional Drivers</div><div class="wi-p">Experienced, courteous drivers who know Benin City inside-out and prioritise your safety.</div></div></div>
+          <div class="wi"><div class="wi-ic"><i class="fa-solid fa-handshake"></i></div><div><div class="wi-h">Seamless Teamwork</div><div class="wi-p">Our team coordinates flawlessly. Clients often remark on the visible teamwork on every booking.</div></div></div>
+          <div class="wi"><div class="wi-ic"><i class="fa-solid fa-shield-halved"></i></div><div><div class="wi-h">Total Peace of Mind</div><div class="wi-p">Clean cars, honest pricing, and dependable service — your only job is to enjoy the ride.</div></div></div>
+          <div class="wi"><div class="wi-ic"><i class="fa-solid fa-calendar-days"></i></div><div><div class="wi-h">Open Every Day, All Day</div><div class="wi-p">24 hours a day, 7 days a week — holidays included. Always here when you need us.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="r-card anim fade-right dur-slow d2">
+          <div class="r-big">4.8</div>
+          <div class="r-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+          <div class="r-lbl">Based on 34+ Google Reviews</div>
+          <div class="r-div"></div>
+          <p class="r-p">Consistently recognised as one of Benin City's most trusted car rental services — praised for reliability, punctuality, and genuine professionalism.</p>
+          <div class="r-tags">
+            <div class="r-tag"><i class="fa-brands fa-google"></i>Google Verified</div>
+            <div class="r-tag"><i class="fa-solid fa-star"></i>34+ Reviews</div>
+            <div class="r-tag"><i class="fa-solid fa-location-dot"></i>Benin City</div>
+          </div>
+          <div style="margin-top:20px">
+            <button class="btn btn-g" style="width:100%" onclick="openGeneric()"><i class="fa-solid fa-calendar-check"></i> Book a Car Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section class="testimonials sec" id="reviews">
+  <div class="sec-inner">
+    <div class="eyebrow anim fade-up dur-fast">Client Reviews</div>
+    <h2 class="t-h2 anim fade-up dur-med d1">What People <em>Are Saying</em></h2>
+    <p class="t-body anim fade-up dur-med d2" style="margin-top:10px">Real words from real clients — the standard we hold ourselves to every day.</p>
+    <div class="t-grid">
+      <div class="t-card anim fade-up dur-med d1">
+        <div class="t-top"><div class="t-q"><i class="fa-solid fa-quote-left"></i></div><div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div></div>
+        <p class="t-body">Drivers arrived on time, always available… obvious teamwork among them on the road. You can tell this is a well-organised and professional outfit.</p>
+        <div class="t-sep"><div class="t-av">U</div><div><div class="t-name">Umugbe God'swill Orevaoghene</div><div class="t-src"><i class="fa-brands fa-google" style="color:var(--gold);margin-right:3px"></i>Google Review</div></div></div>
+      </div>
+      <div class="t-card anim fade-up dur-med d2">
+        <div class="t-top"><div class="t-q"><i class="fa-solid fa-quote-left"></i></div><div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div></div>
+        <p class="t-body">Put simply, they offered peace of mind! Good service, reliable and knowledgeable drivers, clean cars. I couldn't ask for more from a car rental.</p>
+        <div class="t-sep"><div class="t-av">E</div><div><div class="t-name">Efosa Obasohan</div><div class="t-src"><i class="fa-brands fa-google" style="color:var(--gold);margin-right:3px"></i>Google Review</div></div></div>
+      </div>
+      <div class="t-card anim fade-up dur-med d3">
+        <div class="t-top"><div class="t-q"><i class="fa-solid fa-quote-left"></i></div><div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div></div>
+        <p class="t-body">I had a great experience using his car rental service. Everything was handled professionally from start to finish. Will definitely use again. Highly recommended.</p>
+        <div class="t-sep"><div class="t-av">W</div><div><div class="t-name">Wemambu Benjamin</div><div class="t-src"><i class="fa-brands fa-google" style="color:var(--gold);margin-right:3px"></i>Google Review</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div style="max-width:580px;margin:0 auto">
+    <div class="eyebrow anim fade-up dur-fast" style="justify-content:center;margin-bottom:12px"><i class="fa-solid fa-phone-volume" style="color:var(--gold)"></i>Ready to Move?</div>
+    <h2 class="t-h2 anim fade-up dur-med d1" style="text-align:center;max-width:100%">Ready for a <em>Stress-Free Ride?</em></h2>
+    <p class="t-body anim fade-up dur-med d2" style="text-align:center;margin:12px auto 0;max-width:480px">One call and we handle everything — clean car, professional driver, on time. Every day of the year.</p>
+    <div class="cta-row anim fade-up dur-med d3" style="margin-top:clamp(24px,3vw,36px)">
+      <button class="btn btn-g" onclick="openGeneric()"><i class="fa-solid fa-calendar-check"></i>Book a Car</button>
+      <a href="tel:09138819540" class="btn btn-o"><i class="fa-solid fa-phone"></i>0913 881 9540</a>
+      <a href="https://wa.me/2349138819540" target="_blank" class="btn btn-o"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact sec" id="contact">
+  <div class="sec-inner">
+    <div class="con-grid">
+      <div>
+        <div class="eyebrow anim fade-up dur-fast">Reach Us</div>
+        <h2 class="t-h2 anim fade-up dur-med d1">Get In <em>Touch</em></h2>
+        <p class="t-body anim fade-up dur-med d2" style="margin-top:10px">Available around the clock. Any channel — we always respond fast.</p>
+        <div class="con-cards anim fade-left dur-slow d3">
+          <div class="cc anim fade-left dur-med d1"><div class="cc-ic"><i class="fa-solid fa-phone"></i></div><div><div class="cc-l">Phone / WhatsApp</div><div class="cc-v"><a href="tel:09138819540">0913 881 9540</a></div></div></div>
+          <div class="cc anim fade-left dur-med d2"><div class="cc-ic"><i class="fa-solid fa-location-dot"></i></div><div><div class="cc-l">Address</div><div class="cc-v">29 Boundary Rd, Oredo, Benin City 300102, Edo</div></div></div>
+          <div class="cc anim fade-left dur-med d3"><div class="cc-ic"><i class="fa-solid fa-clock"></i></div><div><div class="cc-l">Hours</div><div class="cc-v">Open 24 Hours — 7 Days a Week</div></div></div>
+          <div class="cc anim fade-left dur-med d4"><div class="cc-ic"><i class="fa-brands fa-google"></i></div><div><div class="cc-l">Google Maps</div><div class="cc-v"><a href="https://maps.google.com/?q=29+Boundary+Rd+Oredo+Benin+City" target="_blank" style="color:var(--gold)">View on Google Maps <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.58rem"></i></a></div></div></div>
+        </div>
+      </div>
+      <div class="book-box anim fade-right dur-slow d2">
+        <h3>Book Your <em>Ride Now</em></h3>
+        <p>City trip, airport run, event, or extended hire — one call handles everything.</p>
+        <div class="ph-row"><div class="ph-ic"><i class="fa-solid fa-phone"></i></div><div><div class="ph-n">0913 881 9540</div><div class="ph-s">Call or WhatsApp</div></div></div>
+        <div class="live-row"><div class="live-d"></div>Available Right Now — 24 Hours</div>
+        <div class="btn-stack">
+          <button class="btn btn-g" onclick="openGeneric()"><i class="fa-solid fa-calendar-check"></i>Book Online Now</button>
+          <a href="tel:09138819540" class="btn btn-o"><i class="fa-solid fa-phone"></i>Call to Book</a>
+          <a href="https://wa.me/2349138819540" target="_blank" class="btn btn-o"><i class="fa-brands fa-whatsapp"></i>WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAP ══ -->
+<div class="map-sec" id="location">
+  <div class="map-inner">
+    <div class="map-hdr">
+      <div>
+        <div class="eyebrow anim fade-up dur-fast">Our Location</div>
+        <h2 class="t-h2 anim fade-up dur-med d1" style="margin-bottom:6px">Find Us in <em>Benin City</em></h2>
+        <p style="color:var(--muted);font-size:clamp(.74rem,1.2vw,.84rem)"><i class="fa-solid fa-location-dot" style="color:var(--gold);margin-right:6px"></i>29 Boundary Rd, Oredo, Benin City 300102, Edo, Nigeria</p>
+      </div>
+      <a href="https://maps.google.com/?q=29+Boundary+Rd,+Oredo,+Benin+City" target="_blank" class="map-dir"><i class="fa-solid fa-diamond-turn-right"></i>Get Directions</a>
+    </div>
+    <div class="map-frame-wrap anim fade-scale dur-slow d3">
+      <iframe src="https://maps.google.com/maps?q=29+Boundary+Road,+Oredo,+Benin+City,+Edo+State,+Nigeria&t=m&z=16&ie=UTF8&iwloc=B&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Michael Egbagbe Car Rental"></iframe>
+      <div class="map-bar">
+        <div class="map-info"><i class="fa-solid fa-location-dot"></i><span><strong>29 Boundary Rd, Oredo</strong>, Benin City, Edo State</span></div>
+        <div class="map-info"><i class="fa-solid fa-phone"></i><span><a href="tel:09138819540" style="color:inherit"><strong>0913 881 9540</strong></a></span></div>
+        <div class="map-info"><i class="fa-solid fa-clock"></i><span><strong>Open 24/7</strong> — Every Day</span></div>
+        <a href="https://maps.google.com/?q=29+Boundary+Rd,+Oredo,+Benin+City" target="_blank" class="map-dir" style="padding:7px 13px;font-size:.66rem"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open in Maps</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand anim fade-up dur-med">
+      <div class="ft-logo">
+        <div class="ft-mark">ME</div>
+        <div><div class="ft-name">Michael Egbagbe's</div><div class="ft-sub">Car Rental · Benin City</div></div>
+      </div>
+      <p>Your trusted car rental partner in Benin City, Edo State. A large, clean fleet. Professional drivers. Available 24/7.</p>
+      <div class="soc">
+        <a href="https://wa.me/2349138819540" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="tel:09138819540"><i class="fa-solid fa-phone"></i></a>
+        <a href="https://maps.google.com/?q=29+Boundary+Rd+Oredo+Benin+City" target="_blank"><i class="fa-brands fa-google"></i></a>
+      </div>
+    </div>
+    <div class="ft-col anim fade-up dur-med d1">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about"><i class="fa-solid fa-chevron-right"></i>About Us</a></li>
+        <li><a href="#fleet"><i class="fa-solid fa-chevron-right"></i>Our Fleet</a></li>
+        <li><a href="#why"><i class="fa-solid fa-chevron-right"></i>Why Choose Us</a></li>
+        <li><a href="#reviews"><i class="fa-solid fa-chevron-right"></i>Reviews</a></li>
+        <li><a href="#location"><i class="fa-solid fa-chevron-right"></i>Our Location</a></li>
+        <li><a href="#contact"><i class="fa-solid fa-chevron-right"></i>Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col anim fade-up dur-med d2">
+      <h4>Vehicle Types</h4>
+      <ul>
+        <li><a href="#fleet"><i class="fa-solid fa-car"></i>Sedans</a></li>
+        <li><a href="#fleet"><i class="fa-solid fa-mountain-sun"></i>SUVs</a></li>
+        <li><a href="#fleet"><i class="fa-solid fa-gem"></i>Luxury Cars</a></li>
+        <li><a href="#fleet"><i class="fa-solid fa-shuttle-van"></i>Vans & Minibuses</a></li>
+        <li><a href="#contact"><i class="fa-solid fa-calendar"></i>Event Logistics</a></li>
+      </ul>
+    </div>
+    <div class="ft-col anim fade-up dur-med d3">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:09138819540"><i class="fa-solid fa-phone"></i>0913 881 9540</a></li>
+        <li><a href="https://wa.me/2349138819540" target="_blank"><i class="fa-brands fa-whatsapp"></i>WhatsApp Us</a></li>
+        <li><a href="#location"><i class="fa-solid fa-location-dot"></i>29 Boundary Rd, Oredo</a></li>
+        <li><a href="#location"><i class="fa-solid fa-city"></i>Benin City, Edo State</a></li>
+        <li><a href="#contact"><i class="fa-solid fa-clock"></i>Open 24 / 7</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-copy">© 2026 Michael Egbagbe's Car Rental. All rights reserved. Benin City, Edo State, Nigeria.</div>
+    <div class="ft-credit">Website by <a href="#">Lambo Code</a></div>
+  </div>
+</footer>
+
+<!-- ══ MODAL ══ -->
+<div class="overlay" id="overlay" onclick="handleOC(event)">
+  <div class="modal" id="modal">
+    <div class="modal-drag"></div>
+    <button class="m-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div id="mForm">
+      <div class="m-head">
+        <div class="m-car-row">
+          <div class="m-thumb"><img id="mImg" src="" alt=""/></div>
+          <div><div class="m-car-name" id="mName">Any Available Vehicle</div><div class="m-car-cat" id="mCat"></div></div>
+        </div>
+        <div class="m-price-row">
+          <div class="m-price" id="mPrice">₦0</div>
+          <div class="m-price-l">per day</div>
+        </div>
+      </div>
+      <div class="m-body">
+        <div class="f-row">
+          <div class="fg"><label><i class="fa-solid fa-user"></i> Full Name</label><input type="text" id="fName" placeholder="Your full name" autocomplete="name"/></div>
+          <div class="fg"><label><i class="fa-solid fa-phone"></i> Phone Number</label><input type="tel" id="fPhone" placeholder="0813 000 0000" autocomplete="tel"/></div>
+        </div>
+        <div class="f-row">
+          <div class="fg"><label><i class="fa-solid fa-calendar"></i> Pickup Date</label><input type="date" id="fDate"/></div>
+          <div class="fg"><label><i class="fa-solid fa-hourglass-half"></i> Duration</label>
+            <select id="fDur" onchange="calcTotal()">
+              <option value="0.6">Half Day (up to 6 hrs)</option>
+              <option value="1" selected>1 Day</option>
+              <option value="2">2 Days</option>
+              <option value="2.8">3 Days (save 7%)</option>
+              <option value="5">5 Days</option>
+              <option value="6">1 Week (1 day free!)</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-row full"><div class="fg"><label><i class="fa-solid fa-location-dot"></i> Pickup Location</label><input type="text" id="fLoc" placeholder="Enter pickup address in Benin City"/></div></div>
+        <div class="f-row full"><div class="fg"><label><i class="fa-solid fa-note-sticky"></i> Special Requests (optional)</label><textarea id="fNote" placeholder="Airport pickup, event details, special requirements..."></textarea></div></div>
+        <div class="price-box">
+          <div><div class="pb-l">Estimated Total</div><div class="pb-n" id="pbNote">1 Day</div></div>
+          <div class="pb-v" id="pbVal">₦0</div>
+        </div>
+        <div class="m-acts">
+          <button class="btn btn-g" onclick="submit()"><i class="fa-solid fa-calendar-check"></i> Confirm Booking</button>
+          <a href="tel:09138819540" class="btn btn-o"><i class="fa-solid fa-phone"></i> Call Instead</a>
+        </div>
+      </div>
+    </div>
+    <div class="m-success" id="mSuccess">
+      <div class="s-ico"><i class="fa-solid fa-check"></i></div>
+      <div class="s-ttl">Booking <em>Received!</em></div>
+      <p class="s-sub">Your booking details are ready. We're sending them directly to the owner's WhatsApp — tap the button below if it didn't open automatically.</p>
+      <div class="s-ref" id="sRef">REF: #ME00000</div>
+      <div class="s-det" id="sDet"></div>
+      <div class="s-btns">
+        <a id="waBookingBtn" href="#" target="_blank" class="btn btn-g" style="background:#25D366;gap:8px"><i class="fa-brands fa-whatsapp"></i>Send via WhatsApp</a>
+        <a href="tel:09138819540" class="btn btn-o"><i class="fa-solid fa-phone"></i>Call Owner</a>
+        <button class="btn btn-o" onclick="closeModal()"><i class="fa-solid fa-xmark"></i>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ DATA ══ */
+const CARS=[
+  {n:'Toyota Corolla',  c:'sedan',tag:'Sedan',  p:15000,s:5, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=70',sub:'Nigeria\'s trusted daily driver'},
+  {n:'Toyota Camry',   c:'sedan',tag:'Sedan',  p:20000,s:5, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=70',sub:'Smooth, dependable, always clean'},
+  {n:'Honda Accord',   c:'sedan',tag:'Sedan',  p:18000,s:5, t:'Auto', a:'Bose',    img:'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=600&q=70',sub:'Reliable comfort for city runs'},
+  {n:'Honda Civic',    c:'sedan',tag:'Sedan',  p:14000,s:5, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&q=70',sub:'Stylish, fuel-efficient cruiser'},
+  {n:'Nissan Altima',  c:'sedan',tag:'Sedan',  p:16000,s:5, t:'CVT',  a:'Bose',    img:'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=600&q=70',sub:'Contemporary design, smooth ride'},
+  {n:'Nissan Sentra',  c:'sedan',tag:'Sedan',  p:13000,s:5, t:'CVT',  a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=70',sub:'Compact sedan, excellent value'},
+  {n:'Toyota Avalon',  c:'sedan',tag:'Sedan',  p:28000,s:5, t:'Auto', a:'JBL',     img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=70',sub:'Full-size luxury, premium comfort'},
+  {n:'Hyundai Sonata', c:'sedan',tag:'Sedan',  p:17000,s:5, t:'Auto', a:'Harman',  img:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=70',sub:'Korean engineering, refined feel'},
+  {n:'Hyundai Elantra',c:'sedan',tag:'Sedan',  p:13500,s:5, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=70',sub:'Compact, fuel-efficient elegance'},
+  {n:'Kia K5',         c:'sedan',tag:'Sedan',  p:17500,s:5, t:'Auto', a:'Harman',  img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=70',sub:'Bold styling, premium comfort'},
+  {n:'Kia Cerato',     c:'sedan',tag:'Sedan',  p:14500,s:5, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=70',sub:'Smart, sporty everyday drive'},
+  {n:'VW Passat',      c:'sedan',tag:'Sedan',  p:22000,s:5, t:'DSG',  a:'Dynaudio',img:'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&q=70',sub:'German precision every journey'},
+  {n:'Ford Fusion',    c:'sedan',tag:'Sedan',  p:16500,s:5, t:'Auto', a:'Sony',    img:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=70',sub:'American comfort, modern style'},
+  {n:'Mazda 6',        c:'sedan',tag:'Sedan',  p:19000,s:5, t:'Auto', a:'Bose',    img:'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=70',sub:'Sporty, sleek, refined sedan'},
+  {n:'Peugeot 508',    c:'sedan',tag:'Sedan',  p:21000,s:5, t:'Auto', a:'Focal',   img:'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=70',sub:'French elegance on Nigerian roads'},
+  {n:'Toyota Prado',   c:'suv',  tag:'SUV',    p:55000,s:7, t:'4WD',  a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=70',sub:'Built for every Nigerian road'},
+  {n:'Toyota Highlander',c:'suv',tag:'SUV',    p:50000,s:8, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=70',sub:'Spacious SUV for families & groups'},
+  {n:'Toyota RAV4',    c:'suv',  tag:'SUV',    p:32000,s:5, t:'AWD',  a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=70',sub:'Compact SUV, big on comfort'},
+  {n:'Toyota Venza',   c:'suv',  tag:'SUV',    p:35000,s:5, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=70',sub:'Crossover elegance on every road'},
+  {n:'Toyota 4Runner', c:'suv',  tag:'SUV',    p:48000,s:7, t:'4WD',  a:'JBL',     img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=70',sub:'Hardcore off-roader, city-ready'},
+  {n:'Toyota Fortuner',c:'suv',  tag:'SUV',    p:45000,s:7, t:'4WD',  a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=70',sub:'Powerful, commanding, unstoppable'},
+  {n:'Ford Explorer',  c:'suv',  tag:'SUV',    p:45000,s:7, t:'AWD',  a:'Sony',    img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=70',sub:'Powerful SUV for long journeys'},
+  {n:'Ford Edge',      c:'suv',  tag:'SUV',    p:36000,s:5, t:'AWD',  a:'Sony',    img:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=70',sub:'Bold muscular midsize crossover'},
+  {n:'Hyundai Tucson', c:'suv',  tag:'SUV',    p:30000,s:5, t:'Auto', a:'Harman',  img:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=70',sub:'Modern crossover, premium feel'},
+  {n:'Hyundai Santa Fe',c:'suv', tag:'SUV',    p:38000,s:7, t:'AWD',  a:'Harman',  img:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=70',sub:'Roomy family SUV with real style'},
+  {n:'Kia Sportage',   c:'suv',  tag:'SUV',    p:29000,s:5, t:'Auto', a:'Harman',  img:'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=70',sub:'Sporty crossover, premium value'},
+  {n:'Kia Sorento',    c:'suv',  tag:'SUV',    p:40000,s:7, t:'AWD',  a:'Harman',  img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=70',sub:'3-row family hauler done right'},
+  {n:'Nissan Pathfinder',c:'suv',tag:'SUV',    p:44000,s:7, t:'AWD',  a:'Bose',    img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=70',sub:'Rugged capability, refined interior'},
+  {n:'Nissan Murano',  c:'suv',  tag:'SUV',    p:33000,s:5, t:'AWD',  a:'Bose',    img:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=70',sub:'Premium crossover comfort & style'},
+  {n:'Honda CR-V',     c:'suv',  tag:'SUV',    p:31000,s:5, t:'AWD',  a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=600&q=70',sub:'Practical, refined, fuel-efficient'},
+  {n:'Honda Pilot',    c:'suv',  tag:'SUV',    p:46000,s:8, t:'AWD',  a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=70',sub:'8-seat adventure for the whole crew'},
+  {n:'Chevrolet Traverse',c:'suv',tag:'SUV',   p:42000,s:8, t:'AWD',  a:'Bose',    img:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=70',sub:'Spacious powerful family mover'},
+  {n:'Jeep Grand Cherokee',c:'suv',tag:'SUV',  p:52000,s:5, t:'4WD',  a:'Harman',  img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=70',sub:'Iconic off-road, premium on-road'},
+  {n:'VW Tiguan',      c:'suv',  tag:'SUV',    p:34000,s:5, t:'4WD',  a:'Dynaudio',img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=70',sub:'German SUV precision & comfort'},
+  {n:'Mazda CX-5',     c:'suv',  tag:'SUV',    p:31000,s:5, t:'AWD',  a:'Bose',    img:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=70',sub:'Premium-grade compact crossover'},
+  {n:'Mitsubishi Outlander',c:'suv',tag:'SUV', p:28000,s:7, t:'AWD',  a:'Rockford',img:'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=70',sub:'Roomy 3-row crossover, great value'},
+  {n:'BMW 5 Series',   c:'luxury',tag:'Luxury',p:45000,s:5, t:'Auto', a:'Harman',  img:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=70',sub:'Executive-class performance'},
+  {n:'BMW 7 Series',   c:'luxury',tag:'Luxury',p:70000,s:5, t:'Auto', a:'Bowers',  img:'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=600&q=70',sub:'The pinnacle of BMW luxury'},
+  {n:'BMW X5',         c:'luxury',tag:'Luxury',p:65000,s:5, t:'xDrive',a:'Harman', img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=70',sub:'Performance luxury SUV perfected'},
+  {n:'Mercedes E-Class',c:'luxury',tag:'Luxury',p:50000,s:5,t:'Auto', a:'Burmester',img:'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&q=70',sub:'Sophistication on every kilometre'},
+  {n:'Mercedes S-Class',c:'luxury',tag:'Luxury',p:85000,s:5,t:'Auto', a:'Burmester',img:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=70',sub:'The world\'s finest car, yours today'},
+  {n:'Mercedes GLE',   c:'luxury',tag:'Luxury',p:68000,s:5, t:'4MATIC',a:'Burmester',img:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=70',sub:'Luxury SUV, Mercedes refinement'},
+  {n:'Lexus ES 350',   c:'luxury',tag:'Luxury',p:40000,s:5, t:'Auto', a:'Mark Lev.',img:'https://images.unsplash.com/photo-1630476025289-d5af50ca2e3d?w=600&q=70',sub:'Premium ride for premium occasions'},
+  {n:'Lexus GX 460',   c:'luxury',tag:'Luxury',p:60000,s:7, t:'4WD',  a:'Mark Lev.',img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=70',sub:'Body-on-frame luxury, built to last'},
+  {n:'Audi A6',        c:'luxury',tag:'Luxury',p:55000,s:5, t:'Quattro',a:'Bang&O', img:'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&q=70',sub:'Progressive luxury, quattro drive'},
+  {n:'Range Rover',    c:'luxury',tag:'Premium',p:80000,s:5,t:'4WD',  a:'Meridian',img:'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=70',sub:'The pinnacle of luxury transport'},
+  {n:'Porsche Cayenne',c:'luxury',tag:'Premium',p:90000,s:5,t:'AWD',  a:'Burmester',img:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=70',sub:'Sports car soul, SUV capability'},
+  {n:'Cadillac Escalade',c:'luxury',tag:'Premium',p:95000,s:8,t:'4WD',a:'AKG',     img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=70',sub:'American luxury icon, supreme presence'},
+  {n:'Toyota Sienna',  c:'van',  tag:'Minivan',p:38000,s:8, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?w=600&q=70',sub:'Group travel made comfortable'},
+  {n:'Toyota Hiace',   c:'van',  tag:'Van',    p:42000,s:14,t:'Man.',  a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1570833836778-56f82bb4e1d5?w=600&q=70',sub:'Ideal for large groups & events'},
+  {n:'Kia Carnival',   c:'van',  tag:'Minivan',p:40000,s:8, t:'Auto', a:'Harman',  img:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=70',sub:'Premium minivan, first-class comfort'},
+  {n:'Honda Odyssey',  c:'van',  tag:'Minivan',p:36000,s:8, t:'Auto', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=70',sub:'Family-friendly, spacious & smooth'},
+  {n:'Mercedes Sprinter',c:'van',tag:'Minibus',p:58000,s:16,t:'Man.', a:'Hi-Fi',   img:'https://images.unsplash.com/photo-1570833836778-56f82bb4e1d5?w=600&q=70',sub:'Corporate transport for large teams'},
+  {n:'Hyundai Staria', c:'van',  tag:'MPV',    p:44000,s:9, t:'Auto', a:'Harman',  img:'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=70',sub:'Futuristic MPV, luxurious inside'},
+];
+
+const CAT_IC={sedan:'fa-car',suv:'fa-mountain-sun',luxury:'fa-gem',van:'fa-shuttle-van'};
+const FB='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=70';
+const DL={'0.6':'Half Day','1':'1 Day','2':'2 Days','2.8':'3 Days','5':'5 Days','6':'1 Week'};
+const DN={'0.6':'up to 6 hrs','1':'','2':'','2.8':'save 7%','5':'','6':'1 day free!'};
+const fmt=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+
+/* RENDER */
+function render(){
+  document.getElementById('grid').innerHTML=CARS.map((c,i)=>`
+    <div class="car-card" data-cat="${c.c}" data-i="${i}">
+      <div class="car-photo">
+        <img src="${c.img}" alt="${c.n}" loading="lazy" onerror="this.src='${FB}'"/>
+        <span class="car-badge"><i class="fa-solid ${CAT_IC[c.c]||'fa-car'}"></i> ${c.tag}</span>
+        <span class="car-live"><div class="dot"></div>Available</span>
+      </div>
+      <div class="car-body">
+        <div class="car-name">${c.n}</div>
+        <div class="car-sub">${c.sub}</div>
+        <div class="car-specs">
+          <div class="sp"><i class="fa-solid fa-users"></i><span class="sp-v">${c.s}</span><span class="sp-l">Seats</span></div>
+          <div class="sp"><i class="fa-solid fa-snowflake"></i><span class="sp-v">A/C</span><span class="sp-l">Climate</span></div>
+          <div class="sp"><i class="fa-solid fa-music"></i><span class="sp-v">${c.a}</span><span class="sp-l">Sound</span></div>
+          <div class="sp"><i class="fa-solid fa-gears"></i><span class="sp-v">${c.t}</span><span class="sp-l">Trans</span></div>
+        </div>
+        <div class="car-foot">
+          <div>
+            <div class="cp-l">Daily Rate</div>
+            <div class="cp-v">${fmt(c.p)}<span class="cp-u">/day</span></div>
+          </div>
+          <button class="c-book" onclick="openModal(${i})"><i class="fa-solid fa-calendar-check"></i> Book</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* FILTER */
+function filter(cat,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.car-card').forEach((card,i)=>{
+    const hide = cat!=='all' && card.dataset.cat!==cat;
+    card.classList.toggle('hidden', hide);
+    if(!hide && !card.classList.contains('in')){
+      /* re-animate cards revealed by filter */
+      card.classList.remove('in');
+      setTimeout(()=>card.classList.add('in'), i * 30);
+    }
+  });
+}
+
+/* MODAL */
+let cur=null;
+function openModal(i){
+  cur=CARS[i];
+  document.getElementById('mName').textContent=cur.n;
+  document.getElementById('mCat').innerHTML=`<i class="fa-solid ${CAT_IC[cur.c]||'fa-car'}"></i> ${cur.tag}`;
+  document.getElementById('mPrice').textContent=fmt(cur.p);
+  document.getElementById('mImg').src=cur.img;
+  document.getElementById('mImg').alt=cur.n;
+  resetModal();
+}
+function openGeneric(){
+  cur={n:'Any Available Vehicle',tag:'General',c:'sedan',p:0,img:''};
+  document.getElementById('mName').textContent='Any Available Vehicle';
+  document.getElementById('mCat').innerHTML='<i class="fa-solid fa-car-side"></i> Our Team Will Advise';
+  document.getElementById('mPrice').textContent='Call Us';
+  document.getElementById('mImg').src='';
+  resetModal();
+  document.getElementById('pbVal').textContent='On Request';
+  document.getElementById('pbNote').textContent='Team will confirm pricing';
+}
+function resetModal(){
+  ['fName','fPhone','fLoc','fNote'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fDur').value='1';
+  document.getElementById('fDate').value='';
+  document.getElementById('fDate').min=new Date().toISOString().split('T')[0];
+  calcTotal();
+  document.getElementById('mForm').style.display='';
+  document.getElementById('mSuccess').classList.remove('show');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow='';}
+function handleOC(e){if(e.target===document.getElementById('overlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function calcTotal(){
+  if(!cur||cur.p===0){document.getElementById('pbVal').textContent='On Request';document.getElementById('pbNote').textContent='Team will confirm pricing';return;}
+  const m=parseFloat(document.getElementById('fDur').value);
+  document.getElementById('pbVal').textContent=fmt(cur.p*m);
+  const nt=DN[String(m)];
+  document.getElementById('pbNote').textContent=DL[String(m)]+(nt?' ('+nt+')':'');
+}
+function submit(){
+  const nm=document.getElementById('fName').value.trim();
+  const ph=document.getElementById('fPhone').value.trim();
+  const dt=document.getElementById('fDate').value;
+  const lc=document.getElementById('fLoc').value.trim();
+  const nt=document.getElementById('fNote').value.trim();
+  if(!nm){alert('Please enter your full name.');document.getElementById('fName').focus();return;}
+  if(!ph){alert('Please enter your phone number.');document.getElementById('fPhone').focus();return;}
+  if(!dt){alert('Please select a pickup date.');document.getElementById('fDate').focus();return;}
+  if(!lc){alert('Please enter your pickup location.');document.getElementById('fLoc').focus();return;}
+
+  const m=parseFloat(document.getElementById('fDur').value);
+  const total=cur.p>0?fmt(cur.p*m):'On Request';
+  const ref='ME'+Date.now().toString().slice(-5);
+  const df=new Date(dt).toLocaleDateString('en-NG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  /* ── Build WhatsApp message for the owner ── */
+  const waMsg=
+    `🚗 *NEW BOOKING REQUEST*\n`+
+    `Ref: #${ref}\n\n`+
+    `*Car:* ${cur.n}\n`+
+    `*Duration:* ${DL[String(m)]||''}\n`+
+    `*Pickup Date:* ${df}\n`+
+    `*Pickup Location:* ${lc}\n`+
+    `*Estimated Total:* ${total}\n\n`+
+    `*Client Name:* ${nm}\n`+
+    `*Client Phone:* ${ph}`+
+    (nt?`\n*Special Request:* ${nt}`:'');
+
+  const waURL='https://wa.me/2349138819540?text='+encodeURIComponent(waMsg);
+
+  /* ── Update success screen ── */
+  document.getElementById('sRef').textContent='REF: #'+ref;
+  document.getElementById('sDet').innerHTML=
+    `<strong>${nm}</strong><br>`+
+    `${cur.n} · ${DL[String(m)]||''}<br>`+
+    `Pickup: ${df}<br>`+
+    `Location: ${lc}<br>`+
+    `Total: <strong>${total}</strong><br><br>`+
+    `Tap <strong>"Send via WhatsApp"</strong> below to send your booking directly to the owner, or call us to confirm.`;
+
+  /* ── Store URL so the button can use it ── */
+  document.getElementById('waBookingBtn').href=waURL;
+
+  document.getElementById('mForm').style.display='none';
+  document.getElementById('mSuccess').classList.add('show');
+  document.querySelector('.modal').scrollTop=0;
+
+  /* ── Auto-open WhatsApp after short delay (so user sees success first) ── */
+  setTimeout(()=>{ window.open(waURL,'_blank'); }, 900);
+}
+
+/* NAV */
+function toggleMob(){document.getElementById('mob').classList.toggle('open');document.getElementById('ham').classList.toggle('open');}
+function closeMob(){document.getElementById('mob').classList.remove('open');document.getElementById('ham').classList.remove('open');}
+window.addEventListener('scroll',()=>{document.getElementById('nav').style.background=window.scrollY>50?'rgba(5,7,9,.98)':'rgba(5,7,9,.85)';});
+
+
+/* ══════════════════════════════════════
+   INTERSECTION OBSERVER ANIMATION ENGINE
+══════════════════════════════════════ */
+(function(){
+  /* — Observer for generic .anim elements — */
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target); // fire once
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+
+  /* — Separate observer for car cards with stagger — */
+  const cardObs = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        const delay = (e.target.dataset.animIdx||0) * 40; // 40ms per card
+        setTimeout(()=>e.target.classList.add('in'), delay);
+        cardObs.unobserve(e.target);
+      }
+    });
+  },{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+
+  /* — Eyebrow observer — */
+  const eyeObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        eyeObs.unobserve(e.target);
+      }
+    });
+  },{threshold:.5});
+
+  function initAnimations(){
+    /* Observe all .anim elements */
+    document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+    /* Observe eyebrows */
+    document.querySelectorAll('.eyebrow').forEach(el=>eyeObs.observe(el));
+
+    /* Observe car cards with per-card stagger index */
+    document.querySelectorAll('.car-card').forEach((el,i)=>{
+      el.dataset.animIdx = i % 4; // reset every row of 4
+      el.classList.add('anim','fade-scale','dur-med');
+      cardObs.observe(el);
+    });
+  }
+
+  /* Run after render() populates the grid */
+  window.__initAnimations = initAnimations;
+
+  /* Also observe dynamically added cards (after filter) */
+  window.__reObserveCards = function(){
+    document.querySelectorAll('.car-card').forEach((el,i)=>{
+      if(!el.dataset.animIdx){
+        el.dataset.animIdx = i % 4;
+        el.classList.add('anim','fade-scale','dur-med');
+      }
+      if(!el.classList.contains('in')) cardObs.observe(el);
+    });
+  };
+
+  /* Parallax on hero photo */
+  const heroPhoto = document.querySelector('.hero-photo');
+  if(heroPhoto){
+    window.addEventListener('scroll',()=>{
+      const y = window.scrollY;
+      if(y < window.innerHeight * 1.5){
+        heroPhoto.style.transform = `translateY(${y * 0.18}px)`;
+      }
+    },{passive:true});
+  }
+
+  /* Subtle nav shadow on scroll */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY > 80){
+      nav.style.boxShadow = '0 1px 32px rgba(0,0,0,.45)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  },{passive:true});
+
+  /* Cursor glow effect */
+  const glow = document.createElement('div');
+  glow.style.cssText='position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,.06) 0%,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:opacity .5s;opacity:0;will-change:transform';
+  document.body.appendChild(glow);
+  let glowActive = false;
+  document.addEventListener('mousemove',e=>{
+    glow.style.left = e.clientX+'px';
+    glow.style.top  = e.clientY+'px';
+    if(!glowActive){ glow.style.opacity='1'; glowActive=true; }
+  },{passive:true});
+  document.addEventListener('mouseleave',()=>{ glow.style.opacity='0'; glowActive=false; });
+
+  /* Number counter for KPI strip */
+  function animateCount(el, target, prefix='', suffix=''){
+    const dur = 1200;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now-start)/dur, 1);
+      const ease = 1 - Math.pow(1-p, 3);
+      el.textContent = prefix + Math.round(target*ease) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+      else el.textContent = prefix + target + suffix;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* Trigger count animation when KPI strip enters view */
+  const kpiObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const nums = e.target.querySelectorAll('.kpi-n');
+        nums[0] && animateCount(nums[0], 4.8, '', '★');
+        nums[1] && animateCount(nums[1], 34, '', '+');
+        kpiObs.unobserve(e.target);
+      }
+    });
+  },{threshold:.5});
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    const strip = document.querySelector('.kpi-strip');
+    if(strip) kpiObs.observe(strip);
+  });
+
+})();
+
+render();
+window.__initAnimations && window.__initAnimations();
+</script>
+</body>
+</html>
